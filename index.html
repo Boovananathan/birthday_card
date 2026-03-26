@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Priya! 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink: #ff4d8d;
+      --yellow: #ffe94d;
+      --mint: #3dffc0;
+      --purple: #b84dff;
+      --orange: #ff7a2f;
+      --bg: #1a0533;
+      --card: #27084a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 70px 20px 40px;
+      position: relative;
+    }
+
+    .hero .tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: #1a0533;
+      font-family: 'Boogaloo', cursive;
+      font-size: 1rem;
+      padding: 6px 18px;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: wobble 2s infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--pink), var(--yellow), var(--mint));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(255,77,141,0.4));
+    }
+
+    .hero .name {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      color: var(--yellow);
+      display: block;
+      margin-top: 8px;
+      letter-spacing: 4px;
+      animation: pulse-name 1.8s ease-in-out infinite;
+      text-shadow: 0 0 40px rgba(255,233,77,0.5);
+    }
+
+    /* ── CAKE ── */
+    .cake-wrap {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .cake {
+      font-size: 7rem;
+      display: inline-block;
+      animation: bounce-cake 1s ease-in-out infinite;
+      cursor: pointer;
+      filter: drop-shadow(0 10px 20px rgba(255,77,141,0.4));
+      transition: transform 0.1s;
+    }
+    .cake:active { transform: scale(0.9); }
+    .cake-hint {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: -6px;
+    }
+
+    /* ── SOUND BUTTON ── */
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px auto;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      border: none;
+      color: #fff;
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.4rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(184,77,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 1px;
+    }
+    .sound-btn:hover { transform: scale(1.06); box-shadow: 0 12px 40px rgba(184,77,255,0.6); }
+    .sound-btn .icon { font-size: 1.6rem; animation: spin-icon 3s linear infinite; }
+
+    /* ── FUNNY MESSAGES ── */
+    .jokes-section {
+      padding: 20px 20px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .jokes-section h2 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 2.2rem;
+      color: var(--mint);
+      margin-bottom: 24px;
+    }
+    .joke-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .joke-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px 20px;
+      border: 2px solid transparent;
+      transition: transform 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+    .joke-card:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--pink); }
+    .joke-card .emoji { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+    .joke-card p { font-size: 1rem; line-height: 1.5; color: rgba(255,255,255,0.85); }
+    .joke-card .punchline { color: var(--yellow); font-weight: 900; margin-top: 8px; font-size: 1.05rem; }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery-section {
+      padding: 20px 20px 60px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .gallery-section h2 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 2.2rem;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .gallery-section .sub {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .photo-slot {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: var(--card);
+      border: 2px dashed rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+    .photo-slot:hover { border-color: var(--pink); transform: scale(1.03); }
+    .photo-slot input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .photo-slot img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 16px;
+      display: none;
+    }
+    .photo-slot .add-icon { font-size: 2rem; opacity: 0.35; pointer-events: none; }
+    .photo-slot .add-text { font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-top: 6px; pointer-events: none; }
+
+    /* ── WISH BANNER ── */
+    .wish-banner {
+      text-align: center;
+      padding: 50px 20px 60px;
+      background: linear-gradient(135deg, #2a0a4a, #1a0533);
+      border-top: 2px solid rgba(255,255,255,0.06);
+    }
+    .wish-banner .big-wish {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      color: #fff;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      line-height: 1.4;
+    }
+    .wish-banner .big-wish span { color: var(--pink); }
+    .wish-banner .hearts {
+      font-size: 2.5rem;
+      animation: float-hearts 2s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes wobble {
+      0%,100%{ transform: rotate(-2deg); }
+      50%    { transform: rotate(2deg); }
+    }
+    @keyframes pulse-name {
+      0%,100%{ text-shadow: 0 0 40px rgba(255,233,77,0.4); }
+      50%    { text-shadow: 0 0 80px rgba(255,233,77,0.9); }
+    }
+    @keyframes bounce-cake {
+      0%,100%{ transform: translateY(0) rotate(-3deg); }
+      50%    { transform: translateY(-18px) rotate(3deg); }
+    }
+    @keyframes spin-icon {
+      0%  { transform: rotate(0deg); }
+      100%{ transform: rotate(360deg); }
+    }
+    @keyframes float-hearts {
+      0%,100%{ transform: translateY(0); }
+      50%    { transform: translateY(-10px); }
+    }
+    @keyframes pop-in {
+      0%  { transform: scale(0) rotate(-15deg); opacity: 0; }
+      80% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+      100%{ transform: scale(1) rotate(0); }
+    }
+    .pop-in { animation: pop-in 0.5s ease forwards; }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .joke-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag">🎉 Today is Special 🎉</div>
+  <h1>Happy Birthday</h1>
+  <span class="name">Priya Krishnan! 🥳</span>
+</section>
+
+<!-- CAKE + SOUND -->
+<div class="cake-wrap">
+  <div class="cake" id="cake" title="Click me!">🎂</div>
+  <p class="cake-hint">👆 click the cake for a surprise!</p>
+  <br/>
+  <button class="sound-btn" id="soundBtn" onclick="toggleMusic()">
+    <span class="icon" id="musicIcon">🎵</span>
+    Play Birthday Music
+  </button>
+</div>
+
+<!-- FUNNY JOKES -->
+<section class="jokes-section">
+  <h2>😂 Birthday Facts About Priya</h2>
+  <div class="joke-cards">
+    <div class="joke-card">
+      <span class="emoji">🧠</span>
+      <p>Scientists say birthdays are good for your health.</p>
+      <p class="punchline">Studies show people with the most birthdays live the longest. You're basically immortal, Priya! 🏆</p>
+    </div>
+    <div class="joke-card">
+      <span class="emoji">🎂</span>
+      <p>Priya tried to count the candles on her cake…</p>
+      <p class="punchline">…the fire department got involved. 🚒</p>
+    </div>
+    <div class="joke-card">
+      <span class="emoji">⏳</span>
+      <p>They say age is just a number.</p>
+      <p class="punchline">In Priya's case it's a very FABULOUS number. 💅</p>
+    </div>
+    <div class="joke-card">
+      <span class="emoji">🍰</span>
+      <p>Priya asked for something priceless for her birthday.</p>
+      <p class="punchline">So we gave her a mirror. You're welcome. 😎</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery-section">
+  <h2>📸 Memory Lane</h2>
+  <p class="sub">Click any frame to add a photo of Priya 💖</p>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- slots generated by JS -->
+  </div>
+</section>
+
+<!-- BIG WISH -->
+<div class="wish-banner">
+  <p class="big-wish">
+    Wishing you a day as <span>ridiculously amazing</span> as you are —
+    filled with laughter, cake, zero Monday-morning energy,
+    and absolutely <span>zero adulting</span>. 🎊
+  </p>
+  <div class="hearts">💖 💛 💜 💚 🧡</div>
+</div>
+
+<footer>Made with 💖 & way too much sugar · Happy Birthday Priya! 🎂</footer>
+
+<script>
+  /* ── CONFETTI ── */
+  const canvas  = document.getElementById('confetti-canvas');
+  const ctx     = canvas.getContext('2d');
+  const COLORS  = ['#ff4d8d','#ffe94d','#3dffc0','#b84dff','#ff7a2f','#fff'];
+  let pieces    = [];
+  let running   = false;
+
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawnConfetti(n=150){
+    for(let i=0;i<n;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height - canvas.height,
+        r: Math.random()*8+4,
+        d: Math.random()*30+10,
+        color: COLORS[Math.floor(Math.random()*COLORS.length)],
+        tilt: Math.random()*10-10,
+        tiltAngle: 0,
+        tiltSpeed: Math.random()*0.1+0.05,
+        speedY: Math.random()*3+1,
+        speedX: Math.random()*2-1,
+        shape: Math.random()>0.5?'circle':'rect'
+      });
+    }
+    if(!running){ running=true; animateConfetti(); }
+    setTimeout(()=>{ pieces=[]; running=false; }, 5000);
+  }
+
+  function animateConfetti(){
+    if(!running) return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach((p,i)=>{
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.tiltAngle);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=0.85;
+      if(p.shape==='circle'){
+        ctx.beginPath(); ctx.arc(0,0,p.r,0,2*Math.PI); ctx.fill();
+      } else {
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);
+      }
+      ctx.restore();
+      p.y    += p.speedY;
+      p.x    += p.speedX + Math.sin(p.tiltAngle)*2;
+      p.tiltAngle += p.tiltSpeed;
+      if(p.y>canvas.height+20){ pieces.splice(i,1); }
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+
+  /* ── CAKE CLICK ── */
+  const cakeEl = document.getElementById('cake');
+  cakeEl.addEventListener('click',()=>{
+    spawnConfetti(200);
+    cakeEl.classList.remove('pop-in');
+    void cakeEl.offsetWidth;
+    cakeEl.classList.add('pop-in');
+  });
+
+  /* launch confetti on page load */
+  window.addEventListener('load',()=> spawnConfetti(120));
+
+  /* ── AUDIO (Web Audio API birthday melody) ── */
+  let audioCtx=null, musicPlaying=false, melodyInterval=null;
+
+  const NOTES={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33};
+  const bdayMelody=[
+    ['C4',0.5],['C4',0.25],['D4',0.75],['C4',0.75],['F4',0.75],['E4',1.5],
+    ['C4',0.5],['C4',0.25],['D4',0.75],['C4',0.75],['G4',0.75],['F4',1.5],
+    ['C4',0.5],['C4',0.25],['C5',0.75],['A4',0.75],['F4',0.75],['E4',0.75],['D4',1],
+    ['B4',0.5],['B4',0.25],['A4',0.75],['F4',0.75],['G4',0.75],['F4',1.5]
+  ];
+
+  function playNote(freq,dur,when){
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='triangle';
+    osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.3,when);
+    gain.gain.exponentialRampToValueAtTime(0.001,when+dur*0.9);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(when); osc.stop(when+dur);
+  }
+
+  function playMelody(){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    let t=audioCtx.currentTime+0.1, tempo=0.45;
+    bdayMelody.forEach(([note,beats])=>{
+      playNote(NOTES[note], beats*tempo*0.85, t);
+      t+=beats*tempo;
+    });
+    return (bdayMelody.reduce((a,[,b])=>a+b,0))*tempo*1000;
+  }
+
+  function toggleMusic(){
+    const btn=document.getElementById('soundBtn');
+    const icon=document.getElementById('musicIcon');
+    if(!musicPlaying){
+      musicPlaying=true;
+      icon.textContent='⏸️';
+      btn.childNodes[1].textContent=' Stop Music';
+      const dur=playMelody();
+      melodyInterval=setInterval(playMelody, dur);
+      spawnConfetti(80);
+    } else {
+      musicPlaying=false;
+      clearInterval(melodyInterval);
+      icon.textContent='🎵';
+      btn.childNodes[1].textContent=' Play Birthday Music';
+      if(audioCtx){ audioCtx.close(); audioCtx=null; }
+    }
+  }
+
+  /* ── PHOTO GALLERY ── */
+  const grid=document.getElementById('galleryGrid');
+  const placeholderEmojis=['🌸','🌟','💫','🎀','🌈','🦋'];
+
+  for(let i=0;i<6;i++){
+    const slot=document.createElement('div');
+    slot.className='photo-slot';
+    slot.innerHTML=`
+      <input type="file" accept="image/*" data-idx="${i}">
+      <img id="photo-${i}" alt="Memory ${i+1}">
+      <span class="add-icon">${placeholderEmojis[i]}</span>
+      <span class="add-text">Add photo</span>
+    `;
+    grid.appendChild(slot);
+
+    slot.querySelector('input').addEventListener('change',function(e){
+      const file=e.target.files[0];
+      if(!file) return;
+      const idx=this.dataset.idx;
+      const img=document.getElementById('photo-'+idx);
+      const url=URL.createObjectURL(file);
+      img.src=url;
+      img.style.display='block';
+      slot.querySelector('.add-icon').style.display='none';
+      slot.querySelector('.add-text').style.display='none';
+      img.classList.add('pop-in');
+      spawnConfetti(60);
+    });
+  }
+</script>
+</body>
+</html>
